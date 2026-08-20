@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Denish Patel | Senior Frontend Developer & Full Stack Engineer</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            800: '#1E3A8A',
+                            900: '#0A192F',
+                        },
+                        accent: '#0D9488',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom Styles for Glassmorphism & Mesh Background -->
+    <style>
+        body {
+            background: radial-gradient(circle at 0% 0%, rgba(224, 242, 254, 0.8) 0%, rgba(241, 245, 249, 1) 50%, rgba(204, 251, 241, 0.5) 100%);
+            background-attachment: fixed;
+            color: #0F172A;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 8px 32px 0 rgba(15, 23, 42, 0.05);
+        }
+
+        .glass-panel-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-panel-hover:hover {
+            background: rgba(255, 255, 255, 0.65);
+            border-color: rgba(255, 255, 255, 0.9);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px 0 rgba(14, 116, 144, 0.12);
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.40);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .glass-input {
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(4px);
+        }
+
+        .glass-input:focus {
+            background: rgba(255, 255, 255, 0.8);
+            border-color: #0D9488;
+            outline: none;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen antialiased selection:bg-teal-200 selection:text-teal-900 overflow-x-hidden">
+
+    <!-- Sticky Navigation Bar -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-xl font-bold tracking-tight text-slate-900 flex items-center gap-2">
+                <span
+                    class="w-8 h-8 rounded-lg bg-navy-900 text-white flex items-center justify-center font-black text-sm shadow-md">DP</span>
+                <span>Denish Patel</span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center space-x-8 font-medium text-sm text-slate-700">
+                <a href="#about" class="hover:text-teal-600 transition-colors">About</a>
+                <a href="#skills" class="hover:text-teal-600 transition-colors">Skills</a>
+                <a href="#experience" class="hover:text-teal-600 transition-colors">Experience</a>
+                <a href="#projects" class="hover:text-teal-600 transition-colors">Projects</a>
+                <a href="#achievements" class="hover:text-teal-600 transition-colors">Achievements</a>
+                <a href="#contact" class="hover:text-teal-600 transition-colors">Contact</a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="menu-btn" class="md:hidden text-slate-800 focus:outline-none"
+                aria-label="Toggle Navigation Menu">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Nav Menu -->
+        <div id="mobile-menu"
+            class="hidden md:hidden glass-panel border-t border-white/40 px-6 py-4 flex flex-col space-y-4 font-medium text-slate-800">
+            <a href="#about" class="mobile-link">About</a>
+            <a href="#skills" class="mobile-link">Skills</a>
+            <a href="#experience" class="mobile-link">Experience</a>
+            <a href="#projects" class="mobile-link">Projects</a>
+            <a href="#achievements" class="mobile-link">Achievements</a>
+            <a href="#contact" class="mobile-link">Contact</a>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 pt-32 pb-16 space-y-32">
+
+        <!-- Hero Section -->
+        <section id="hero" class="relative min-h-[75vh] flex flex-col justify-center items-start pt-8 overflow-hidden">
+            <!-- Right Background PNG Overlay -->
+            <!-- <div
+                class="absolute top-1/2 right-0 -translate-y-1/2 w-full lg:w-1/2 h-full pointer-events-none z-0 flex justify-end items-center">
+                <img src="selected_portrait.png" alt="Hero Graphic"
+                    class="max-h-[80%] max-w-full object-contain filter drop-shadow-2xl" />
+            </div> -->
+
+            <!-- Hero Content -->
+            <div class="gsap-hero max-w-3xl relative z-10">
+                <div
+                    class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass-panel text-teal-800 text-xs font-semibold uppercase tracking-wider mb-6 border border-teal-500/20">
+                    <span class="w-2 h-2 rounded-full bg-teal-500 animate-pulse"></span>
+                    Available for New Opportunities
+                </div>
+                <h1 class="text-5xl md:text-7xl font-extrabold text-slate-900 tracking-tight leading-none mb-4">
+                    Hi, I'm <span
+                        class="bg-gradient-to-r from-navy-900 via-navy-800 to-teal-700 bg-clip-text text-transparent">Denish
+                        Patel</span> 👋
+                </h1>
+                <h2 class="text-xl md:text-2xl font-semibold text-slate-700 mb-6">
+                    Senior Frontend Developer | Full Stack Engineer
+                </h2>
+                <p class="text-lg text-slate-600 leading-relaxed mb-8 max-w-2xl">
+                    Crafting high-performance, scalable web applications with Angular, React, Node.js & AI Integration.
+                    Dedicated to delivering seamless user experiences and robust architectures.
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-wrap gap-4 mb-10">
+                    <a href="#projects"
+                        class="px-7 py-3.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-medium shadow-lg shadow-navy-900/20 hover:shadow-navy-900/30 transition-all flex items-center gap-2">
+                        <span>View Projects</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                    <!-- <a href="mailto:denishp83@gmail.com"
+                        class="px-7 py-3.5 rounded-xl glass-panel glass-panel-hover text-slate-800 font-medium border border-white/80 flex items-center gap-2">
+                        <i class="fa-solid fa-file-arrow-down text-slate-600"></i>
+                        <span>Download Resume</span>
+                    </a> -->
+                </div>
+
+                <!-- Social Links -->
+                <div class="flex items-center space-x-6">
+                    <a href="https://github.com/denish-patel" target="_blank" rel="noopener noreferrer"
+                        class="text-slate-600 hover:text-navy-900 text-2xl transition-colors"
+                        aria-label="GitHub Profile">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+                    <a href="https://linkedin.com/in/denish-patel" target="_blank" rel="noopener noreferrer"
+                        class="text-slate-600 hover:text-navy-800 text-2xl transition-colors"
+                        aria-label="LinkedIn Profile">
+                        <i class="fa-brands fa-linkedin"></i>
+                    </a>
+                    <a href="mailto:denishp83@gmail.com"
+                        class="text-slate-600 hover:text-teal-700 text-2xl transition-colors" aria-label="Email Me">
+                        <i class="fa-solid fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="scroll-mt-28 gsap-section">
+            <h2 class="text-3xl font-bold text-slate-900 mb-8 flex items-center gap-3">
+                <span class="w-8 h-1 bg-teal-600 rounded-full"></span>
+                About Me
+            </h2>
+            <div class="glass-panel glass-panel-hover rounded-2xl p-8 md:p-10 border border-white/60">
+                <p class="text-lg text-slate-700 leading-relaxed mb-8">
+                    Results-driven Senior Frontend Developer & Full Stack Engineer with over <strong>6.6+ years of
+                        experience</strong> building high-performance enterprise applications. Specializing in modern
+                    web technologies and scalable UI architecture.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="p-4 rounded-xl bg-white/30 border border-white/50">
+                        <i class="fa-solid fa-layer-group text-2xl text-teal-700 mb-2"></i>
+                        <h3 class="font-bold text-slate-900 mb-1">Scalable UI Architecture</h3>
+                        <p class="text-sm text-slate-600">Designing responsive, maintainable, and modular front-end
+                            frameworks.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-white/30 border border-white/50">
+                        <i class="fa-solid fa-calculator text-2xl text-teal-700 mb-2"></i>
+                        <h3 class="font-bold text-slate-900 mb-1">Optimization Algorithms</h3>
+                        <p class="text-sm text-slate-600">Developing cutting stock algorithms for resource and cost
+                            reduction.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-white/30 border border-white/50">
+                        <i class="fa-solid fa-cubes text-2xl text-teal-700 mb-2"></i>
+                        <h3 class="font-bold text-slate-900 mb-1">Micro-Frontend Architecture</h3>
+                        <p class="text-sm text-slate-600">Decoupling monolithic web applications into resilient domain
+                            modules.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-white/30 border border-white/50">
+                        <i class="fa-solid fa-credit-card text-2xl text-teal-700 mb-2"></i>
+                        <h3 class="font-bold text-slate-900 mb-1">Payment & Map SDKs</h3>
+                        <p class="text-sm text-slate-600">Seamless integration of Stripe, Razorpay, and Mapbox
+                            functionality.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-white/30 border border-white/50">
+                        <i class="fa-solid fa-robot text-2xl text-teal-700 mb-2"></i>
+                        <h3 class="font-bold text-slate-900 mb-1">AI Tool Adoption</h3>
+                        <p class="text-sm text-slate-600">Leveraging GitHub Copilot, LLMs, and modern workflows for
+                            accelerated production.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-white/30 border border-white/50">
+                        <i class="fa-solid fa-bolt text-2xl text-teal-700 mb-2"></i>
+                        <h3 class="font-bold text-slate-900 mb-1">Performance Tuning</h3>
+                        <p class="text-sm text-slate-600">Optimizing core web vitals, bundle sizes, and state management
+                            models.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="scroll-mt-28 gsap-section">
+            <h2 class="text-3xl font-bold text-slate-900 mb-8 flex items-center gap-3">
+                <span class="w-8 h-1 bg-teal-600 rounded-full"></span>
+                Skills & Technical Expertise
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+                <!-- Frontend Card -->
+                <div class="glass-panel glass-panel-hover rounded-2xl p-6 border border-white/60">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div
+                            class="w-10 h-10 rounded-lg bg-blue-100 text-blue-800 flex items-center justify-center font-bold">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900">Frontend Development</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span
+                            class="px-3 py-1.5 rounded-lg bg-white/60 border border-slate-200/80 text-xs font-semibold text-slate-800">Angular
+                            (7–15)</span>
+                        <span
+                            class="px-3 py-1.5 rounded-lg bg-white/60 border border-slate-200/80 text-xs font-semibold text-slate-800">React.js</span>
+                        <span
+                            class="px-3 py-1.5 rounded-lg bg-white/60 border border-slate-200/80 text-xs font-semibold text-slate-800">TypeScript</span>
+                        <span
+                            class="px-3 py-1.5 rounded-lg bg-white/60 border border-slate-200/80 text-xs font-semibold text-slate-800">JavaScript</span>
+                        <span
+                            class="px-3 py-1.5 rounded-lg bg-white/60 border border-slate-200/80 text-xs font-semibold text-slate-800">TailwindCSS</span>
+                        <span
+                            class="px-3 py-1.5 rounded-lg bg-white/60 border border-slate-200/80 text-xs font-semibold text-slate-800">Bootstrap</span>
+                        <span
+                            class="px-3 py-1.5 rounded-lg bg-white/60 border border-slate-200/80 text-xs font-semibold text-slate-800">HTML5</span>
+                        <span
+                            class="px-3 py-1.5 rounded-lg bg-white/60 border border-slate-200/80 text-xs font-semibold text-slate-800">CSS3</span>
+                        <span
+                            class="px-3 py-1.5 rounded-lg bg-white/60 border border-slate-200/80 text-xs font-semibold text-slate-800">SASS/LESS</span>
+                    </div>
+                </div>
+
+                <!-- Backend Card -->
+                <div class="glass-panel glass-panel-hover rounded-2xl p-6 border border-white/60">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div
+                            class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold">
+                            <i class="fa-solid fa-server"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900">Backend & Database</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span
+                            class="px-3 py-1.5 rounded-lg bg-white/60 border border-slate-200/80 text-xs font-semibold text-slate-800">Node.js</span>
+                        <span
+                            class="px-3 py-1.5 rounded-lg bg-white/60 border border-slate-200/80 text-xs font-semibold text-slate-800">Express</span>
+                        <span
+                            class="px-3 py-1.5 rounded-lg bg-white/60 border border-slate-200/80 text-xs font-semibold text-slate-800">MySQL</span>
+                        <span
+                            class="px-3 py-1.5 rounded-lg bg-white/60 border border-slate-200/80 text-xs font-semibold text-slate-800">PostgreSQL</span>
+                        <span
+                            class="px-3 py-1.5 rounded-lg bg-white/60 border border-slate-200/80 text-xs font-semibold text-slate-800">MongoDB</span>
+                        <span
+                            class="px-3 py-1.5 rounded-lg bg-white/60 border border-slate-200/80 text-xs font-semibold text-slate-800">S4Hana</span>
+                        <span
+                            class="px-3 py-1.5 rounded-lg bg-white/60 border border-slate-200/80 text-xs font-semibold text-slate-800">RxJS</span>
+                        <span
+                            class="px-3 py-1.5 rounded-lg bg-white/60 border border-slate-200/80 text-xs font-semibold text-slate-800">NgRx</span>
+                        <span
+                            class="px-3 py-1.5 rounded-lg bg-white/60 border border-slate-200/80 text-xs font-semibold text-slate-800">GraphQL</span>
+                    </div>
+                </div>
+
+                <!-- DevOps Card -->
+                <div class="glass-panel glass-panel-hover rounded-2xl p-6 border border-white/60">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div
+                            class="w-10 h-10 rounded-lg bg-purple-100 text-purple-800 flex items-center justify-center font-bold">
+                            <i class="fa-solid fa-gears"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900">DevOps & Tools</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span
+                            class="px-3 py-1.5 rounded-lg bg-white/60 border border-slate-200/80 text-xs font-semibold text-slate-800">AWS</span>
+                        <span
+                            class="px-3 py-1.5 rounded-lg bg-white/60 border border-slate-200/80 text-xs font-semibold text-slate-800">Docker</span>
+                        <span
+                            class="px-3 py-1.5 rounded-lg bg-white/60 border border-slate-200/80 text-xs font-semibold text-slate-800">Kubernetes</span>
+                        <span
+                            class="px-3 py-1.5 rounded-lg bg-white/60 border border-slate-200/80 text-xs font-semibold text-slate-800">ArgoCD</span>
+                        <span
+                            class="px-3 py-1.5 rounded-lg bg-white/60 border border-slate-200/80 text-xs font-semibold text-slate-800">Helm
+                            Charts</span>
+                        <span
+                            class="px-3 py-1.5 rounded-lg bg-white/60 border border-slate-200/80 text-xs font-semibold text-slate-800">Git</span>
+                        <span
+                            class="px-3 py-1.5 rounded-lg bg-white/60 border border-slate-200/80 text-xs font-semibold text-slate-800">Webpack</span>
+                        <span
+                            class="px-3 py-1.5 rounded-lg bg-white/60 border border-slate-200/80 text-xs font-semibold text-slate-800">Nginx</span>
+                        <span
+                            class="px-3 py-1.5 rounded-lg bg-white/60 border border-slate-200/80 text-xs font-semibold text-slate-800">Datadog</span>
+                    </div>
+                </div>
+
+                <!-- AI Card -->
+                <div class="glass-panel glass-panel-hover rounded-2xl p-6 border border-white/60">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div
+                            class="w-10 h-10 rounded-lg bg-teal-100 text-teal-800 flex items-center justify-center font-bold">
+                            <i class="fa-solid fa-microchip"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900">AI Tools & Integrations</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span
+                            class="px-3 py-1.5 rounded-lg bg-white/60 border border-slate-200/80 text-xs font-semibold text-slate-800">GitHub
+                            Copilot</span>
+                        <span
+                            class="px-3 py-1.5 rounded-lg bg-white/60 border border-slate-200/80 text-xs font-semibold text-slate-800">ChatGPT</span>
+                        <span
+                            class="px-3 py-1.5 rounded-lg bg-white/60 border border-slate-200/80 text-xs font-semibold text-slate-800">Gemini</span>
+                        <span
+                            class="px-3 py-1.5 rounded-lg bg-white/60 border border-slate-200/80 text-xs font-semibold text-slate-800">RooCode</span>
+                        <span
+                            class="px-3 py-1.5 rounded-lg bg-white/60 border border-slate-200/80 text-xs font-semibold text-slate-800">Ollama</span>
+                        <span
+                            class="px-3 py-1.5 rounded-lg bg-white/60 border border-slate-200/80 text-xs font-semibold text-slate-800">Stripe
+                            Integration</span>
+                        <span
+                            class="px-3 py-1.5 rounded-lg bg-white/60 border border-slate-200/80 text-xs font-semibold text-slate-800">Mapbox</span>
+                        <span
+                            class="px-3 py-1.5 rounded-lg bg-white/60 border border-slate-200/80 text-xs font-semibold text-slate-800">Razorpay</span>
+                        <span
+                            class="px-3 py-1.5 rounded-lg bg-white/60 border border-slate-200/80 text-xs font-semibold text-slate-800">ZoomSDK</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Work Experience Section -->
+        <section id="experience" class="scroll-mt-28 gsap-section">
+            <h2 class="text-3xl font-bold text-slate-900 mb-8 flex items-center gap-3">
+                <span class="w-8 h-1 bg-teal-600 rounded-full"></span>
+                Work Experience
+            </h2>
+            <div class="relative border-l-2 border-teal-500/30 ml-4 md:ml-6 space-y-8">
+
+                <!-- Experience Item 1 -->
+                <div class="relative pl-6 md:pl-8 gsap-timeline">
+                    <span
+                        class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-teal-600 border-4 border-slate-100"></span>
+                    <div class="glass-panel glass-panel-hover rounded-2xl p-6 border border-white/60">
+                        <div class="flex flex-wrap justify-between items-baseline gap-2 mb-2">
+                            <h3 class="text-xl font-bold text-slate-900">Full Stack Developer</h3>
+                            <span class="text-xs font-semibold text-teal-800 px-2.5 py-1 rounded-full bg-teal-100">June
+                                2024 – Present</span>
+                        </div>
+                        <h4 class="text-sm font-semibold text-slate-600 mb-3">Freelancer | Remote</h4>
+                        <p class="text-slate-700 text-sm leading-relaxed">Architecting bespoke web applications,
+                            integrating AI workflows, and building customized optimization tools for global clients.</p>
+                    </div>
+                </div>
+
+                <!-- Experience Item 2 -->
+                <div class="relative pl-6 md:pl-8 gsap-timeline">
+                    <span
+                        class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-teal-600 border-4 border-slate-100"></span>
+                    <div class="glass-panel glass-panel-hover rounded-2xl p-6 border border-white/60">
+                        <div class="flex flex-wrap justify-between items-baseline gap-2 mb-2">
+                            <h3 class="text-xl font-bold text-slate-900">Senior Angular Developer</h3>
+                            <span
+                                class="text-xs font-semibold text-slate-600 px-2.5 py-1 rounded-full bg-slate-200/60">Feb
+                                2024 – May 2024</span>
+                        </div>
+                        <h4 class="text-sm font-semibold text-slate-600 mb-3">Compliance Cart (Groupsoft US Inc.) | Pune
+                            (Hybrid)</h4>
+                        <p class="text-slate-700 text-sm leading-relaxed">Engineered compliance automation user
+                            interfaces and streamlined complex data inputs into responsive dashboard modules.</p>
+                    </div>
+                </div>
+
+                <!-- Experience Item 3 -->
+                <div class="relative pl-6 md:pl-8 gsap-timeline">
+                    <span
+                        class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-teal-600 border-4 border-slate-100"></span>
+                    <div class="glass-panel glass-panel-hover rounded-2xl p-6 border border-white/60">
+                        <div class="flex flex-wrap justify-between items-baseline gap-2 mb-2">
+                            <h3 class="text-xl font-bold text-slate-900">Senior Angular Developer & Consultant</h3>
+                            <span
+                                class="text-xs font-semibold text-slate-600 px-2.5 py-1 rounded-full bg-slate-200/60">Oct
+                                2021 – Jan 2024</span>
+                        </div>
+                        <h4 class="text-sm font-semibold text-slate-600 mb-3">Groupsoft US Inc. | Pune</h4>
+                        <p class="text-slate-700 text-sm leading-relaxed">Led Angular application modernizations,
+                            integrated micro-frontend patterns, and optimized complex cloud dashboards.</p>
+                    </div>
+                </div>
+
+                <!-- Experience Item 4 -->
+                <div class="relative pl-6 md:pl-8 gsap-timeline">
+                    <span
+                        class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-teal-600 border-4 border-slate-100"></span>
+                    <div class="glass-panel glass-panel-hover rounded-2xl p-6 border border-white/60">
+                        <div class="flex flex-wrap justify-between items-baseline gap-2 mb-2">
+                            <h3 class="text-xl font-bold text-slate-900">Senior UI Angular Developer</h3>
+                            <span
+                                class="text-xs font-semibold text-slate-600 px-2.5 py-1 rounded-full bg-slate-200/60">Jan
+                                2019 – Oct 2021</span>
+                        </div>
+                        <h4 class="text-sm font-semibold text-slate-600 mb-3">Proha Technologies | Pune</h4>
+                        <p class="text-slate-700 text-sm leading-relaxed">Built dynamic single-page applications,
+                            introduced structured RxJS state handling, and improved client load speeds.</p>
+                    </div>
+                </div>
+
+                <!-- Experience Item 5 -->
+                <div class="relative pl-6 md:pl-8 gsap-timeline">
+                    <span
+                        class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-teal-600 border-4 border-slate-100"></span>
+                    <div class="glass-panel glass-panel-hover rounded-2xl p-6 border border-white/60">
+                        <div class="flex flex-wrap justify-between items-baseline gap-2 mb-2">
+                            <h3 class="text-xl font-bold text-slate-900">Associate UI Developer</h3>
+                            <span
+                                class="text-xs font-semibold text-slate-600 px-2.5 py-1 rounded-full bg-slate-200/60">Dec
+                                2017 – Jan 2019</span>
+                        </div>
+                        <h4 class="text-sm font-semibold text-slate-600 mb-3">Genie InfoTech | Pune</h4>
+                        <p class="text-slate-700 text-sm leading-relaxed">Developed responsive web templates using
+                            HTML5, CSS3, and JavaScript across multiple client websites.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Key Projects Section -->
+        <section id="projects" class="scroll-mt-28 gsap-section space-y-8">
+            <h2 class="text-3xl font-bold text-slate-900 mb-8 flex items-center gap-3">
+                <span class="w-8 h-1 bg-teal-600 rounded-full"></span>
+                Key Projects
+            </h2>
+
+            <!-- Core Architectural Competencies Sub-section -->
+            <div
+                class="glass-panel rounded-2xl p-6 md:p-8 border border-white/60 mb-8 bg-gradient-to-br from-white/60 to-white/30">
+                <h3 class="text-lg font-extrabold text-slate-900 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-layer-group text-teal-700"></i>
+                    Core Project Architectural Capabilities
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+                    <div class="p-3.5 rounded-xl bg-white/50 border border-white/70">
+                        <span class="font-bold text-slate-900 block mb-1">UI/UX Excellence</span>
+                        <p class="text-slate-600">Crafted elegant, intuitive, and responsive interfaces across all
+                            modules to maximize engagement and adoption.</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-white/50 border border-white/70">
+                        <span class="font-bold text-slate-900 block mb-1">Database & MVP Architecture</span>
+                        <p class="text-slate-600">Conceptualized relational database schemas for multi-tenant
+                            structures, launching MVPs ahead of schedule.</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-white/50 border border-white/70">
+                        <span class="font-bold text-slate-900 block mb-1">Third-Party API Integrations</span>
+                        <p class="text-slate-600">Seamlessly integrated RazorPay, Stripe, Zoom SDK/API, and Jira API for
+                            payments, video, and issue tracking.</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-white/50 border border-white/70">
+                        <span class="font-bold text-slate-900 block mb-1">Multi-Tenant Infrastructure</span>
+                        <p class="text-slate-600">Engineered dynamic DNS configurations ensuring secure tenant
+                            isolation, custom routing, and high availability.</p>
+                    </div>
+                    <div
+                        class="p-3.5 rounded-xl bg-white/50 border border-white/70 col-span-1 md:col-span-2 lg:col-span-2">
+                        <span class="font-bold text-slate-900 block mb-1">Architecture & Framework Lifecycle</span>
+                        <p class="text-slate-600">Maintained core application architecture and comprehensive flow
+                            documentation while executing seamless Angular upgrades with zero-bug stability.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 1: RebarCut-Pro App -->
+            <div class="glass-panel glass-panel-hover rounded-2xl p-8 md:p-10 border border-white/60">
+                <div class="flex flex-col md:flex-row justify-between md:items-center gap-4 mb-6">
+                    <div>
+                        <h3 class="text-2xl font-extrabold text-slate-900">RebarCut-Pro App</h3>
+                        <p class="text-slate-600 font-medium text-sm mt-1">Construction Resource Optimization Tool</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-md bg-cyan-100 text-cyan-900 text-xs font-bold">React</span>
+                        <span class="px-3 py-1 rounded-md bg-purple-100 text-purple-900 text-xs font-bold">Vite</span>
+                        <span class="px-3 py-1 rounded-md bg-blue-100 text-blue-900 text-xs font-bold">TypeScript</span>
+                        <span class="px-3 py-1 rounded-md bg-teal-100 text-teal-900 text-xs font-bold">Tailwind
+                            CSS</span>
+                    </div>
+                </div>
+                <div class="space-y-3 text-slate-700 text-sm leading-relaxed">
+                    <p>• Developed a cutting stock optimization algorithm in TypeScript to minimize material scrap and
+                        optimize steel bar utilization across multi-level construction sites.</p>
+                    <p>• Built visualization components to render real-time cutting pattern breakdowns, waste summaries,
+                        and efficiency metrics per bar diameter.</p>
+                    <p>• Optimized state management to process multi-floor structural data and output actionable cutting
+                        plans instantly upon form submission.</p>
+                </div>
+            </div>
+
+            <!-- Project 2: Diamond Mishri E-Commerce App -->
+            <div class="glass-panel glass-panel-hover rounded-2xl p-8 md:p-10 border border-white/60">
+                <div class="flex flex-col md:flex-row justify-between md:items-center gap-4 mb-4">
+                    <div>
+                        <h3 class="text-2xl font-extrabold text-slate-900">Diamond Mishri E-Commerce App</h3>
+                        <p class="text-slate-600 font-medium text-sm mt-1">Full-Stack E-Commerce Web Application</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-md bg-cyan-100 text-cyan-900 text-xs font-bold">React</span>
+                        <span class="px-3 py-1 rounded-md bg-purple-100 text-purple-900 text-xs font-bold">Vite</span>
+                        <span class="px-3 py-1 rounded-md bg-blue-100 text-blue-900 text-xs font-bold">TypeScript</span>
+                        <span class="px-3 py-1 rounded-md bg-teal-100 text-teal-900 text-xs font-bold">Tailwind
+                            CSS</span>
+                        <span class="px-3 py-1 rounded-md bg-emerald-100 text-emerald-900 text-xs font-bold">Node +
+                            TS</span>
+                        <span
+                            class="px-3 py-1 rounded-md bg-indigo-100 text-indigo-900 text-xs font-bold">PostgreSQL</span>
+                        <span class="px-3 py-1 rounded-md bg-orange-100 text-orange-900 text-xs font-bold">MySQL</span>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Key Modules:</span>
+                    <p class="text-xs text-slate-700 font-medium mt-0.5">Admin Dashboard, Website, Customer Profile,
+                        Payment & Checkout, Integrated Cart Management</p>
+                </div>
+                <div class="space-y-3 text-slate-700 text-sm leading-relaxed">
+                    <p>• Built and deployed a full-stack e-commerce web application featuring dynamic product showcases,
+                        custom UI components, and integrated cart management.</p>
+                    <p>• Developed user authentication & client dashboard enabling customer profile management, saved
+                        user preferences, and secure order processing workflows.</p>
+                    <p>• Engineered a comprehensive admin panel to streamline backend operations, manage product
+                        inventory, track customer accounts, and monitor sales metrics.</p>
+                    <p>• Optimized web assets and database operations to deliver seamless cross-device performance, fast
+                        page load speeds, and high accessibility across all user touchpoints.</p>
+                </div>
+            </div>
+
+            <!-- Project 3: Compliance Cart App -->
+            <div class="glass-panel glass-panel-hover rounded-2xl p-8 md:p-10 border border-white/60">
+                <div class="flex flex-col md:flex-row justify-between md:items-center gap-4 mb-4">
+                    <div>
+                        <h3 class="text-2xl font-extrabold text-slate-900">Compliance Cart App</h3>
+                        <p class="text-slate-600 font-medium text-sm mt-1">Enterprise Compliance Automation Platform</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-md bg-red-100 text-red-900 text-xs font-bold">Angular
+                            12-15</span>
+                        <span class="px-3 py-1 rounded-md bg-blue-100 text-blue-900 text-xs font-bold">Docker</span>
+                        <span
+                            class="px-3 py-1 rounded-md bg-indigo-100 text-indigo-900 text-xs font-bold">Kubernetes</span>
+                        <span class="px-3 py-1 rounded-md bg-purple-100 text-purple-900 text-xs font-bold">ArgoCD</span>
+                        <span class="px-3 py-1 rounded-md bg-emerald-100 text-emerald-900 text-xs font-bold">NodeJs
+                            Loopback 4</span>
+                        <span class="px-3 py-1 rounded-md bg-slate-200 text-slate-900 text-xs font-bold">AWS</span>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Key Modules:</span>
+                    <p class="text-xs text-slate-700 font-medium mt-0.5">Dashboard, Calendar, Inbound & Outbound,
+                        Compliance Sets, Question Sets, Section, Documents</p>
+                </div>
+                <div class="space-y-3 text-slate-700 text-sm leading-relaxed">
+                    <p>• Conducted requirement analysis and Agile/Scrum execution across sprints to deliver a
+                        stakeholder-aligned MVP within 6 months, while mentoring 5 junior developers to reduce bugs by
+                        20%.</p>
+                    <p>• Developed 7+ responsive, cross-browser modules and 8+ reusable Angular components, cutting
+                        development time by 15% and earning a 90% user satisfaction rating.</p>
+                    <p>• Built an interactive real-time dashboard using ApexCharts that accelerated customer
+                        decision-making by 20%, and integrated Angular Reactive Forms to slash submission errors by 30%.
+                    </p>
+                    <p>• Engineered RESTful APIs that improved data retrieval times by 10%, and boosted application load
+                        speeds by 20% utilizing code splitting, lifecycle hooks, and tree-shaking.</p>
+                    <p>• Executed a seamless framework upgrade from Angular v12 to v15 with zero critical bugs,
+                        resolving complex AOT build dependency conflicts for stable deployments.</p>
+                </div>
+            </div>
+
+            <!-- Project 4: Time & Expense App (Hourstock) -->
+            <div class="glass-panel glass-panel-hover rounded-2xl p-8 md:p-10 border border-white/60">
+                <div class="flex flex-col md:flex-row justify-between md:items-center gap-4 mb-4">
+                    <div>
+                        <h3 class="text-2xl font-extrabold text-slate-900">Time & Expense App (Hourstock)</h3>
+                        <p class="text-slate-600 font-medium text-sm mt-1">Multi-Tenant Resource Management Tool</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-md bg-red-100 text-red-900 text-xs font-bold">Angular 12</span>
+                        <span class="px-3 py-1 rounded-md bg-emerald-100 text-emerald-900 text-xs font-bold">NodeJs
+                            Loopback 4</span>
+                        <span class="px-3 py-1 rounded-md bg-blue-100 text-blue-900 text-xs font-bold">Ant Design</span>
+                        <span class="px-3 py-1 rounded-md bg-amber-100 text-amber-900 text-xs font-bold">AWS</span>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Key Modules:</span>
+                    <p class="text-xs text-slate-700 font-medium mt-0.5">Dashboard, Database Design, UI UX, Timesheet,
+                        Expense, Budget, Approvals, Reports</p>
+                </div>
+                <div class="space-y-3 text-slate-700 text-sm leading-relaxed">
+                    <p>• Led end-to-end product lifecycle from requirement analysis and wireframe design to MVP delivery
+                        within a strict 4-month timeline, aligning features with key business goals.</p>
+                    <p>• Designed and implemented a scalable multi-tenant database structure and dynamic custom DNS
+                        routing, supporting high-volume clients with isolated data layers.</p>
+                    <p>• Translated complex wireframes into responsive, cross-browser web pages across 10+ core modules,
+                        achieving a 90% user satisfaction rating across major browsers.</p>
+                    <p>• Engineered an interactive real-time visualization dashboard using ApexCharts, accelerating
+                        critical decision-making speeds by 20% for internal and external users.</p>
+                    <p>• Boosted performance and cut load times by 15% through strategic code splitting, Angular
+                        lifecycle hook optimization, and tree-shaking techniques.</p>
+                </div>
+            </div>
+
+            <!-- Project 5: Collaborative App (Business Partner) -->
+            <div class="glass-panel glass-panel-hover rounded-2xl p-8 md:p-10 border border-white/60">
+                <div class="flex flex-col md:flex-row justify-between md:items-center gap-4 mb-4">
+                    <div>
+                        <h3 class="text-2xl font-extrabold text-slate-900">Collaborative App (Business Partner)</h3>
+                        <p class="text-slate-600 font-medium text-sm mt-1">Cross-Enterprise Collaboration Module</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-md bg-red-100 text-red-900 text-xs font-bold">Angular 7</span>
+                        <span class="px-3 py-1 rounded-md bg-emerald-100 text-emerald-900 text-xs font-bold">NodeJs
+                            Loopback 4</span>
+                        <span class="px-3 py-1 rounded-md bg-blue-100 text-blue-900 text-xs font-bold">Ant Design</span>
+                        <span class="px-3 py-1 rounded-md bg-amber-100 text-amber-900 text-xs font-bold">AG-Grid</span>
+                        <span class="px-3 py-1 rounded-md bg-slate-200 text-slate-900 text-xs font-bold">AWS</span>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Key Modules:</span>
+                    <p class="text-xs text-slate-700 font-medium mt-0.5">Collaborative Tool, Database Design, UI UX
+                        Integration</p>
+                </div>
+                <div class="space-y-3 text-slate-700 text-sm leading-relaxed">
+                    <p>• Designed and implemented a robust multi-tenant database structure enabling isolated partner
+                        data interactions.</p>
+                    <p>• Conducted requirement analysis, prepared use cases, designed the prototype flow, and delivered
+                        the MVP version within 2 months.</p>
+                    <p>• Implemented the collaborative tool as a modular plug-and-play component to easily integrate
+                        across various internal products.</p>
+                    <p>• Streamlined real-time document exchange and compliance synchronization between external
+                        business partners.</p>
+                </div>
+            </div>
+
+            <!-- Project 6: Back Office App (SuperAdmin) -->
+            <div class="glass-panel glass-panel-hover rounded-2xl p-8 md:p-10 border border-white/60">
+                <div class="flex flex-col md:flex-row justify-between md:items-center gap-4 mb-4">
+                    <div>
+                        <h3 class="text-2xl font-extrabold text-slate-900">Back Office App (SuperAdmin)</h3>
+                        <p class="text-slate-600 font-medium text-sm mt-1">Enterprise Management & Provisioning Platform
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-md bg-red-100 text-red-900 text-xs font-bold">Angular 7-12</span>
+                        <span class="px-3 py-1 rounded-md bg-emerald-100 text-emerald-900 text-xs font-bold">NodeJs
+                            Loopback 4</span>
+                        <span class="px-3 py-1 rounded-md bg-purple-100 text-purple-900 text-xs font-bold">Bootstrap
+                            4</span>
+                        <span class="px-3 py-1 rounded-md bg-orange-100 text-orange-900 text-xs font-bold">MySQL</span>
+                        <span class="px-3 py-1 rounded-md bg-blue-100 text-blue-900 text-xs font-bold">S4 Hana</span>
+                        <span class="px-3 py-1 rounded-md bg-slate-200 text-slate-900 text-xs font-bold">AWS</span>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Key Modules:</span>
+                    <p class="text-xs text-slate-700 font-medium mt-0.5">Database Design, UI UX, Admin Dashboard, Users,
+                        Roles, Application, Tab & Fields, Groups</p>
+                </div>
+                <div class="space-y-3 text-slate-700 text-sm leading-relaxed">
+                    <p>• Conducted requirement analysis with a 5-member team, prepared use cases, designed prototype
+                        flows, and launched the MVP within 3 months.</p>
+                    <p>• Architected and deployed highly available AWS infrastructure to host Angular apps and Node.js
+                        RESTful APIs, using PM2 to guarantee 99.9% application uptime.</p>
+                    <p>• Engineered a multi-tenant architecture supporting custom domains with an on-demand S4/HANA
+                        database provisioning system for isolated client analytics.</p>
+                    <p>• Implemented RESTful APIs reducing data retrieval time by 15% and significantly improving
+                        frontend application responsiveness.</p>
+                    <p>• Upgraded Angular framework annually (v7 to v12) while resolving AOT build conflicts to maintain
+                        100% stability with zero critical bugs.</p>
+                </div>
+            </div>
+
+            <!-- Project 7: Insurance App (C2LBIZ) -->
+            <div class="glass-panel glass-panel-hover rounded-2xl p-8 md:p-10 border border-white/60">
+                <div class="flex flex-col md:flex-row justify-between md:items-center gap-4 mb-4">
+                    <div>
+                        <h3 class="text-2xl font-extrabold text-slate-900">Insurance App (C2LBIZ)</h3>
+                        <p class="text-slate-600 font-medium text-sm mt-1">Policyholder Portal & Onboarding System</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-md bg-red-100 text-red-900 text-xs font-bold">Angular 8</span>
+                        <span
+                            class="px-3 py-1 rounded-md bg-emerald-100 text-emerald-900 text-xs font-bold">Node.js</span>
+                        <span class="px-3 py-1 rounded-md bg-purple-100 text-purple-900 text-xs font-bold">Bootstrap
+                            4</span>
+                        <span
+                            class="px-3 py-1 rounded-md bg-amber-100 text-amber-900 text-xs font-bold">HighCharts</span>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Key Modules:</span>
+                    <p class="text-xs text-slate-700 font-medium mt-0.5">UI UX, Dashboard, User Role & Permission,
+                        Policyholder Step Wizard Registration Form, Form Validation</p>
+                </div>
+                <div class="space-y-3 text-slate-700 text-sm leading-relaxed">
+                    <p>• Translated wireframes into responsive web insurance applications, ensuring full cross-browser
+                        compatibility and achieving a 95% user satisfaction rating.</p>
+                    <p>• Applied robust client-side form validation using Angular Reactive Forms to streamline
+                        multi-step policyholder onboarding.</p>
+                    <p>• Implemented RESTful APIs for seamless data integration with backend Node.js services.</p>
+                    <p>• Crafted an interactive analytics dashboard using HighCharts, providing deep visual insights for
+                        end users.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Key Achievements Section -->
+        <section id="achievements" class="scroll-mt-28 gsap-section">
+            <h2 class="text-3xl font-bold text-slate-900 mb-8 flex items-center gap-3">
+                <span class="w-8 h-1 bg-teal-600 rounded-full"></span>
+                Key Achievements
+            </h2>
+            <div class="glass-panel rounded-2xl p-8 border border-white/60">
+                <ul class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <li class="flex items-start gap-4 p-4 rounded-xl bg-white/40 border border-white/60">
+                        <div
+                            class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-gauge-high"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 mb-1">Performance Optimization</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">Improved web application performance by up
+                                to 40% through code splitting and tree-shaking strategies.</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-4 p-4 rounded-xl bg-white/40 border border-white/60">
+                        <div
+                            class="w-10 h-10 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-code-compare"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 mb-1">Angular Migration Specialist</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">Successfully migrated legacy single-page
+                                codebases across multiple major Angular versions with zero downtime.</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-4 p-4 rounded-xl bg-white/40 border border-white/60">
+                        <div
+                            class="w-10 h-10 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 mb-1">Real-Time Dashboards</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">Engineered complex real-time enterprise
+                                dashboards using HighCharts and ApexCharts, accelerating decision speeds by 20%.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="scroll-mt-28 gsap-section">
+            <h2 class="text-3xl font-bold text-slate-900 mb-8 flex items-center gap-3">
+                <span class="w-8 h-1 bg-teal-600 rounded-full"></span>
+                Get In Touch
+            </h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+                <!-- Contact Form -->
+                <!-- <div class="glass-panel rounded-2xl p-8 border border-white/60">
+                    <form id="contact-form" class="space-y-4" onsubmit="event.preventDefault();">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Name</label>
+                            <input type="text" required placeholder="John Doe"
+                                class="w-full px-4 py-3 rounded-xl glass-input text-slate-900 text-sm transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Email</label>
+                            <input type="email" required placeholder="john@example.com"
+                                class="w-full px-4 py-3 rounded-xl glass-input text-slate-900 text-sm transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Message</label>
+                            <textarea rows="4" required placeholder="Your message here..."
+                                class="w-full px-4 py-3 rounded-xl glass-input text-slate-900 text-sm transition-all"></textarea>
+                        </div>
+                        <button type="submit"
+                            class="w-full py-3.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-medium shadow-md transition-all">
+                            Send Message
+                        </button>
+                    </form>
+                </div> -->
+
+                <!-- Direct Contact Info -->
+                <div class="glass-panel rounded-2xl p-8 border border-white/60 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-6">Contact Details</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-center gap-4">
+                                <div
+                                    class="w-12 h-12 rounded-xl bg-teal-100 text-teal-800 flex items-center justify-center text-lg">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500 uppercase font-semibold">Phone</p>
+                                    <a href="tel:+919604363632"
+                                        class="text-slate-800 font-medium hover:text-teal-700">+91 9604363632</a>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div
+                                    class="w-12 h-12 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center text-lg">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500 uppercase font-semibold">Email</p>
+                                    <a href="mailto:denishp83@gmail.com"
+                                        class="text-slate-800 font-medium hover:text-teal-700">denishp83@gmail.com</a>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div
+                                    class="w-12 h-12 rounded-xl bg-slate-200 text-slate-800 flex items-center justify-center text-lg">
+                                    <i class="fa-brands fa-linkedin"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500 uppercase font-semibold">LinkedIn</p>
+                                    <a href="https://linkedin.com/in/denish-patel" target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="text-slate-800 font-medium hover:text-teal-700">linkedin.com/in/denish-patel</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-8 border-t border-slate-200/60 mt-8">
+                        <p class="text-sm text-slate-600">Based in Pune, India. Open for remote contracts and full-time
+                            senior engineering roles globally.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-8 text-center text-slate-500 text-sm border-t border-slate-200/50 glass-nav">
+        <p>&copy; 2026 Denish Patel. All rights reserved.</p>
+    </footer>
+
+    <!-- GSAP Framework & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Interactive Script -->
+    <script>
+        // Mobile Navigation Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero Load Animations
+        gsap.from(".gsap-hero", {
+            opacity: 0,
+            y: 40,
+            duration: 1.2,
+            ease: "power3.out",
+            delay: 0.2
+        });
+
+        // Section Triggered Animations
+        gsap.utils.toArray(".gsap-section").forEach((section) => {
+            gsap.from(section, {
+                opacity: 0,
+                y: 30,
+                duration: 1,
+                ease: "power2.out",
+                scrollTrigger: {
+                    trigger: section,
+                    start: "top 85%",
+                    toggleActions: "play none none none"
+                }
+            });
+        });
+
+        // Timeline Animation Steps
+        gsap.utils.toArray(".gsap-timeline").forEach((item) => {
+            gsap.from(item, {
+                opacity: 0,
+                x: -20,
+                duration: 0.8,
+                ease: "power2.out",
+                scrollTrigger: {
+                    trigger: item,
+                    start: "top 90%",
+                    toggleActions: "play none none none"
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
